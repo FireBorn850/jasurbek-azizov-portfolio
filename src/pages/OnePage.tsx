@@ -15,6 +15,9 @@ import {
   CheckCircle2,
   Sparkles,
   PenLine,
+  LineChart,
+  XCircle,
+  Lightbulb,
 } from 'lucide-react';
 import { SEOHelper } from '../components/SEOHelper';
 import {
@@ -240,8 +243,13 @@ export const OnePage: React.FC = () => {
             <span className="text-sm font-mono text-slate-400 light:text-slate-600">2024 – 2028</span>
           </div>
           <div className="pt-4 border-t border-slate-800 light:border-slate-200">
-            <h3 className="text-base font-bold text-slate-100 light:text-slate-900">Webster University — Geneva, Switzerland</h3>
-            <p className="text-sm text-slate-300 light:text-slate-700">Exchange semester</p>
+            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <div>
+                <h3 className="text-base font-bold text-slate-100 light:text-slate-900">Webster University — Geneva, Switzerland</h3>
+                <p className="text-sm text-slate-300 light:text-slate-700">Exchange semester</p>
+              </div>
+              <span className="text-sm font-mono text-slate-400 light:text-slate-600">Aug – Dec 2026</span>
+            </div>
           </div>
         </div>
       </Section>
@@ -281,7 +289,13 @@ export const OnePage: React.FC = () => {
               <div className="p-6 space-y-3 flex-1 flex flex-col">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold text-slate-100 light:text-slate-900">{p.name}</h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 light:text-emerald-800 border border-emerald-500/30 shrink-0">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${
+                      p.status.startsWith('Stopped')
+                        ? 'bg-slate-500/15 text-slate-300 light:text-slate-700 border-slate-500/40'
+                        : 'bg-emerald-500/15 text-emerald-300 light:text-emerald-800 border-emerald-500/30'
+                    }`}
+                  >
                     {p.status}
                   </span>
                 </div>
@@ -300,11 +314,10 @@ export const OnePage: React.FC = () => {
                 <div className="flex flex-wrap gap-3 pt-3 mt-auto">
                   <a
                     href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(p.url.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                     className="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors"
                   >
-                    {p.urlLabel} <ExternalLink className="w-3.5 h-3.5" />
+                    {p.urlLabel} {!p.url.startsWith('#') && <ExternalLink className="w-3.5 h-3.5" />}
                   </a>
                   {p.repo && (
                     <a
@@ -320,6 +333,107 @@ export const OnePage: React.FC = () => {
               </div>
             </article>
           ))}
+        </div>
+      </Section>
+
+      {/* Case study */}
+      <Section id="case" title="Case study: Mehrly" icon={<LineChart className="w-6 h-6" />}>
+        <div className={`${card} overflow-hidden`}>
+          <div className="p-6 sm:p-8 space-y-4 border-b border-slate-800 light:border-slate-200">
+            <p className="text-xs font-bold tracking-widest uppercase text-cyan-400 light:text-cyan-700">
+              Business case of a failed startup · Jul – Dec 2026
+            </p>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-100 light:text-slate-900">
+              Zero customers, and stopping was the right call
+            </h3>
+            <p className="text-sm sm:text-base leading-relaxed text-slate-300 light:text-slate-700 max-w-3xl">
+              <b className="text-slate-100 light:text-slate-900">What:</b> an AI tool that drafts replies to Google reviews
+              for restaurants, built and launched in Geneva. <b className="text-slate-100 light:text-slate-900">What I did:</b>{' '}
+              built the product and payments, then tested demand in person and by email, interviewed restaurant owners and staff,
+              and observed review activity on Google Maps.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-slate-800 light:divide-slate-200 border-b border-slate-800 light:border-slate-200">
+            {[
+              { v: '27', l: 'outreach contacts (visits and emails)' },
+              { v: '3', l: 'interviews (owner, manager, staff)' },
+              { v: '9', l: 'restaurants observed on Google Maps' },
+              { v: '0', l: 'paying clients', bad: true },
+            ].map((t) => (
+              <div key={t.l} className="p-5 sm:p-6">
+                <p className={`text-3xl font-extrabold ${t.bad ? 'text-rose-400 light:text-rose-700' : 'text-slate-100 light:text-slate-900'}`}>
+                  {t.v}
+                </p>
+                <p className="mt-1 text-xs leading-snug text-slate-400 light:text-slate-600">{t.l}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-slate-800 light:border-slate-200">
+            <div className="space-y-2">
+              <p className="text-3xl font-extrabold text-emerald-400 light:text-emerald-700">91%</p>
+              <p className="text-sm text-slate-300 light:text-slate-700">
+                margin per client ($21.70 a month). Running the product was cheap, so <b>costs were not the problem</b>.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-3xl font-extrabold text-rose-400 light:text-rose-700">$8.75 vs $23.75</p>
+              <p className="text-sm text-slate-300 light:text-slate-700">
+                value to the customer each month against the price. Restaurants get only 3–5 new reviews a month.
+              </p>
+              <div className="space-y-1.5 pt-1" aria-hidden="true">
+                <div className="h-2 rounded-full bg-slate-500/60 w-full" />
+                <div className="h-2 rounded-full bg-cyan-500 w-[37%]" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <p className="text-3xl font-extrabold text-rose-400 light:text-rose-700">0.49x</p>
+              <p className="text-sm text-slate-300 light:text-slate-700">
+                LTV/CAC ($271 / $556), against a healthy level of 3x or more. Each $1 spent winning a client brings back 49
+                cents.
+              </p>
+              <div className="space-y-1.5 pt-1" aria-hidden="true">
+                <div className="h-2 rounded-full bg-rose-500/70 w-full" />
+                <div className="h-2 rounded-full bg-cyan-500 w-[49%]" />
+              </div>
+            </div>
+          </div>
+
+          <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex gap-3 rounded-xl p-4 bg-rose-500/10 border border-rose-500/30">
+              <XCircle className="w-5 h-5 text-rose-400 light:text-rose-700 shrink-0 mt-0.5" />
+              <p className="text-sm text-slate-200 light:text-slate-800">
+                <b>Decision:</b> stop Mehrly in its current form. Do not build further until a new segment shows a real,
+                paid pain.
+              </p>
+            </div>
+            <div className="flex gap-3 rounded-xl p-4 bg-emerald-500/10 border border-emerald-500/30">
+              <Lightbulb className="w-5 h-5 text-emerald-400 light:text-emerald-700 shrink-0 mt-0.5" />
+              <p className="text-sm text-slate-200 light:text-slate-800">
+                <b>Lesson:</b> validate demand before building. Ten customer conversations would have shown this in two
+                weeks.
+              </p>
+            </div>
+            <div className="md:col-span-2 flex flex-wrap gap-3 pt-2">
+              <a
+                href="/case/Mehrly_Business_Case.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition-colors"
+              >
+                <FileDown className="w-4 h-4" /> Download the full business case (PDF)
+              </a>
+              <a
+                href="https://mehrly.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl border border-slate-700 light:border-slate-300 text-slate-100 light:text-slate-800 hover:border-cyan-500/60 font-bold text-sm flex items-center gap-2 transition-colors"
+              >
+                mehrly.com <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -353,21 +467,21 @@ export const OnePage: React.FC = () => {
         </ul>
       </Section>
 
-      {/* Writing — placeholder until the first real article is published.
-          When it is ready: replace this card with a list of articles (title, date, 2-line summary, link). */}
+      {/* Writing */}
       <Section id="writing" title="Writing" icon={<PenLine className="w-6 h-6" />}>
-        <div className={`${card} p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-dashed`}>
+        <a href="#case" className={`${card} p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-cyan-500/60 transition-colors`}>
           <div className="space-y-1.5">
-            <p className="text-sm font-bold text-slate-100 light:text-slate-900">First article coming soon</p>
+            <p className="text-xs font-mono text-slate-400 light:text-slate-600">December 2026 · Business case</p>
+            <p className="text-base font-bold text-slate-100 light:text-slate-900">Mehrly: business case of a failed startup</p>
             <p className="text-sm leading-relaxed text-slate-300 light:text-slate-700 max-w-2xl">
-              Short analyses on economics, international relations and business — written from a student’s perspective,
-              with data and clear conclusions.
+              Unit economics, customer interviews and market data behind my decision to stop an AI product with zero
+              customers, and what I would do differently.
             </p>
           </div>
           <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-300 light:text-cyan-800 border border-cyan-500/30">
-            In progress
+            Read the case
           </span>
-        </div>
+        </a>
       </Section>
 
       {/* Languages & Activities */}

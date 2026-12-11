@@ -21,7 +21,7 @@ export const INTRO =
 
 export const ABOUT = [
   'I grew up in Bukhara and study a double major in Economics and International Relations at Webster University’s Tashkent campus, with an exchange semester at Webster University Geneva, Switzerland.',
-  'My work so far sits where business and numbers meet: researching markets and building Excel-based performance tracking as a business analyst intern, and coordinating a team of field drivers in real time as an operations dispatcher.',
+  'My work so far sits where business and numbers meet: researching markets and building Excel-based performance tracking as a business analyst intern, coordinating a team of field drivers in real time as an operations dispatcher, and coaching 50+ students for the IELTS Speaking exam.',
   'Building my own products taught me to look at a business the way an economist and a CFO would: who the customer is, what problem they pay to solve, and whether the numbers work — not just whether the product looks good.',
 ];
 
@@ -34,6 +34,29 @@ export interface Role {
 }
 
 export const EXPERIENCE: Role[] = [
+  {
+    title: 'Volunteer – Business Centre',
+    org: 'International Federation of Red Cross and Red Crescent Societies (IFRC)',
+    place: 'Geneva, Switzerland',
+    period: 'Nov 2026 – Dec 2026',
+    points: [
+      'Volunteered at the Red Cross and Red Crescent Statutory Meetings 2026 (CICG, Geneva), including the IFRC General Assembly and the Council of Delegates.',
+      'Supported delegates from National Societies in the Business Centre: printing, documents and logistics; helped with visitor orientation.',
+      'Received a Certificate of Recognition signed by the IFRC Secretary General and the ICRC Director-General.',
+    ],
+  },
+  {
+    title: 'Founder',
+    org: 'Mehrly',
+    place: 'Geneva, Switzerland · self-employed',
+    period: 'Jul 2026 – Dec 2026',
+    points: [
+      'Built and launched an AI tool that drafts replies to Google reviews for restaurants (website, AI replies and payments).',
+      'Tested demand in Geneva: 27 outreach contacts (visits and emails), 3 interviews with restaurant owners and staff, review data from 9 restaurants.',
+      'Built a unit-economics model: 91% margin per client, but LTV/CAC of 0.49x and a value-to-price ratio of 0.37x.',
+      'Decided to stop the project based on the data and documented the findings as a business case (see the case study below).',
+    ],
+  },
   {
     title: 'Business Analyst Intern',
     org: 'JvEdtech Medovation',
@@ -48,21 +71,32 @@ export const EXPERIENCE: Role[] = [
   },
   {
     title: 'Dispatcher / Operations Coordinator',
-    org: 'Barr Transit',
-    place: 'Tashkent office · serving clients and drivers in New York',
+    org: 'Myle',
+    place: 'Tashkent office · drivers in New York (RAM and Barr Transit fleets)',
     period: 'Nov 2025 – Jan 2026',
     points: [
-      'Coordinated real-time logistics and scheduling for a team of 15 field drivers in New York from the Tashkent office.',
-      'Optimised routing and resource allocation across the driver team to reduce delays and improve daily efficiency.',
-      'Served as the primary point of contact for on-the-ground issues, resolving scheduling conflicts and delays in real time.',
+      'Coordinated real-time ride assignments and schedules for a team of 15 drivers in the New York area across two partner fleets (RAM and Barr Transit), working from the Tashkent office.',
+      'Combined trips heading in the same direction (double/triple routes) to cut delays and increase trips per driver.',
+      'Served as the main point of contact for on-road issues, resolving scheduling conflicts and delays quickly.',
+      'Worked daily with a diverse, multilingual driver team (many Spanish-speaking and Asian immigrant drivers).',
     ],
   },
   {
-    title: 'Sales Assistant',
-    org: 'Local market',
+    title: 'English Language Teacher (IELTS Speaking)',
+    org: 'Khakimov’s English Learning Center',
+    place: 'Bukhara, Uzbekistan · part-time',
+    period: 'Jan 2024 – May 2024',
+    points: [
+      'Helped 50+ students prepare for the IELTS Speaking exam through mock interviews and real exam scenarios.',
+      'Gave individual feedback on pronunciation, grammar and fluency, and designed interactive speaking activities.',
+    ],
+  },
+  {
+    title: 'Retail Salesperson',
+    org: 'Mumtoz Mini Market',
     place: 'Bukhara, Uzbekistan',
-    period: '2021 – 2022',
-    points: ['Worked as a seller for a year — serving customers every day and handling sales and payments.'],
+    period: 'Mar 2021 – Apr 2022',
+    points: ['Served customers every day: handled sales and cash payments, monitored stock levels and restocked shelves.'],
   },
 ];
 
@@ -84,12 +118,12 @@ export const PROJECTS: ProjectItem[] = [
     name: 'Mehrly',
     tagline: 'AI replies to Google reviews for restaurants & cafés',
     description:
-      'Restaurants get many Google reviews in several languages and rarely have time to answer them. Mehrly drafts a polite, on-brand reply to every review in the guest’s language (FR · EN · DE · IT); good reviews can be answered in one click, while negative ones always wait for a human.',
-    role: 'Idea, product, build and launch',
-    stack: 'Python · Django · Gemini AI',
-    status: 'Live · early stage',
-    url: 'https://mehrly.com',
-    urlLabel: 'mehrly.com',
+      'Mehrly drafted a polite, on-brand reply to every Google review in the guest’s language (FR · EN · DE · IT); negative reviews always waited for a human. I built and launched it, then tested demand in Geneva. With 0 paying clients after 27 contacts, I stopped it in December 2026 and wrote up the numbers as a business case.',
+    role: 'Founder: idea, product, build, sales and the stop decision',
+    stack: 'Python · Django · Gemini AI · Polar payments',
+    status: 'Stopped · Dec 2026',
+    url: '#case',
+    urlLabel: 'Read the case study',
     repo: 'https://github.com/FireBorn850/Auto_Responder',
     image: '/projects/mehrly.jpg',
   },
@@ -112,7 +146,7 @@ export const CERTIFICATES: Array<{ title: string; issuer: string; date: string; 
   { title: 'Fundamentals of Programming in Python & Django — 9-month course', issuer: 'Monday Labs Academy, Bukhara', date: 'Completed', detail: 'HTML, CSS, Python, Django', url: '/certificates/monday-python-django.pdf' },
   { title: 'Climate Change Negotiations and Health', issuer: 'UN CC:e-Learn (UNITAR / WHO / UNFCCC)', date: 'Sept 2024' },
   { title: 'Gender Equality and Human Rights in Climate Action and Renewable Energy', issuer: 'UN CC:e-Learn (UNITAR / UN Environment / UN Women)', date: 'Sept 2024' },
-  { title: 'IELTS Academic — Overall Band 6.0', issuer: 'IELTS', date: '2023' },
+  { title: 'IELTS Academic — Overall Band 6.0 (CEFR B2)', issuer: 'British Council', date: 'Sept 2023' },
 ];
 
 export const SKILLS = [
